@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abel Zogning · Data Science, données fiables et IA explicable</title>
+  <meta name="description" content="Portfolio de Franc Abel Zogning Tedongmouo, étudiant en Master 2 Informatique EID² à l'Université Sorbonne Paris Nord et ingénieur ENSPY. Projets, expériences et rapports.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Applique le thème choisi avant l'affichage (évite un flash de couleur)
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- ============================ EN-TÊTE ============================ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Abel Zogning, retour en haut"><span class="brand-px" aria-hidden="true"><i></i><i></i><i></i></span><span>Abel&nbsp;<b>Z</b>ogning</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="nav" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#projets">Projets</a>
+        <a href="#experience">Expérience</a>
+        <a href="#formation">Formation</a>
+        <a href="#competences">Compétences</a>
+        <a href="#documents">Documents</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-label">Thème sombre</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ============================ ACCUEIL ============================ -->
+    <section id="top" class="hero-band">
+    <div class="pixel-field" aria-hidden="true"></div>
+    <div class="hero wrap">
+      <div class="hero-text">
+        <h1><span class="ini">F</span>ranc <span class="ini">A</span>bel <span class="ini">Z</span>ogning <span class="ini">T</span>edongmouo</h1>
+        <p class="role">Data Scientist et Data Engineer en formation, à la recherche d'un stage de fin d'études de 6 mois</p>
+        <p class="lead">
+          Étudiant en Master 2 Informatique EID² à l'Université Sorbonne Paris Nord
+          et ingénieur en génie informatique diplômé de l'ENSPY.
+          Je construis des systèmes de données fiables et des modèles d'IA dont on peut
+          vérifier les décisions.
+        </p>
+        <p class="status">Disponible à partir de mars 2027, en Île-de-France. Ouvert aux postes en data science, data analyse et data engineering.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projets">Voir mes projets</a>
+          <div class="cv-menu">
+            <button class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="cv-list">Ouvrir mon CV</button>
+            <ul id="cv-list" class="cv-list" hidden>
+              <li><a href="assets/cv/CV_ZOGNING_ABEL_DataScientist.pdf" target="_blank" rel="noopener">CV Data Scientist</a></li>
+              <li><a href="assets/cv/CV_ZOGNING_ABEL_DataAnalyst.pdf" target="_blank" rel="noopener">CV Data Analyst</a></li>
+              <li><a href="assets/cv/CV_ZOGNING_ABEL_DataEngineer.pdf" target="_blank" rel="noopener">CV Data Engineer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <figure class="portrait">
+        <span class="px px-a" aria-hidden="true"></span><span class="px px-b" aria-hidden="true"></span><span class="px px-c" aria-hidden="true"></span>
+        <img src="assets/img/photo.jpg" alt="Photo de Franc Abel Zogning Tedongmouo" width="320" height="380">
+        <span class="portrait-fallback" aria-hidden="true">AZ</span>
+      </figure>
+
+      <!-- Illustration : le principe de LoLiReg sur une série de fréquence cardiaque -->
+      <figure class="signal">
+        <canvas id="signal" width="1100" height="200" role="img"
+          aria-label="Série de mesures où seuls quelques points, ceux qui s'écartent de la prédiction, sont envoyés."></canvas>
+        <figcaption>
+          Illustration du principe de LoLiReg, ma méthode de collecte au LS2N :
+          le capteur prédit chaque mesure et n'envoie que les <span class="dot-key">points</span> qui s'écartent de sa prédiction.
+          Les autres sont reconstruits par le serveur.
+        </figcaption>
+      </figure>
+    </div>
+    </section>
+
+    <!-- ============================ À PROPOS ============================ -->
+    <section id="apropos" class="section wrap about">
+      <h2 class="px-title">À propos</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Je viens des mathématiques. Ma licence à l'Université de Yaoundé 1 m'a appris à formaliser un problème avant de le résoudre. L'ENSPY m'a ensuite donné les outils de l'ingénieur : bases de données, génie logiciel, machine learning.</p>
+          <p>Depuis, je travaille sur une même question, sous plusieurs angles : comment obtenir des données fiables et des décisions qu'on peut vérifier ? Au LS2N, c'était la collecte de données sur des capteurs très limités. Chez Irelis, un système de matching en production. Dans mon Master, la qualité des données, l'entrepôt et l'évaluation rigoureuse des LLM.</p>
+          <p>J'ai étudié et travaillé au Cameroun, en Côte d'Ivoire et en France. J'aime les équipes où les profils techniques et métier se parlent.</p>
+        </div>
+        <ul class="facts">
+          <li class="f-violet"><span>Disponible</span>mars 2027, pour 6 mois</li>
+          <li class="f-teal"><span>Basé à</span>Villetaneuse, Île-de-France</li>
+          <li class="f-amber"><span>Parcours</span>Cameroun, Côte d'Ivoire, France</li>
+          <li class="f-rose"><span>Langues</span>français, anglais professionnel</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ PROJETS ============================ -->
+    <section id="projets" class="section wrap">
+      <h2 class="px-title">Projets</h2>
+      <p class="section-intro">Cliquez sur un projet pour voir le contexte, ce que j'ai fait, la méthode et les résultats.</p>
+
+      <div class="projects">
+
+        <!-- ETICS -->
+        <details class="project c-violet" open>
+          <summary>
+            <span class="p-title">ETICS : détecter les clauses toxiques dans les contrats de travail</span>
+            <span class="p-meta"><span class="tag">IA et LLM</span> Projet annuel M2, équipe de 6, 2026</span>
+            <span class="p-key"><strong>Précision 1,00</strong> et ROC-AUC 0,91 sur le jeu de test</span>
+          </summary>
+          <div class="p-body">
+            <div class="p-col">
+              <h3>Contexte</h3>
+              <p>Un contrat de travail peut être légal et pourtant déséquilibré pour le salarié. ETICS transforme des contrats PDF et scannés en données structurées, puis signale les clauses toxiques en justifiant chaque verdict par des articles du Code du travail.</p>
+              <h3>Ce que j'ai fait</h3>
+              <ul>
+                <li><strong>Évaluation des modèles.</strong> J'ai comparé 6 méthodes de détection : des règles, des embeddings avec une régression logistique, et 4 variantes LLM avec gpt-oss-120b via Groq (zéro-exemple, few-shot, RAG sur 1 006 articles du Code du travail, et RAG + few-shot).</li>
+                <li><strong>Protocole rigoureux.</strong> Comparaison sur un jeu de validation, puis une seule exécution sur un jeu de test séparé, avec intervalles de confiance par bootstrap.</li>
+                <li><strong>Modélisation des données.</strong> J'ai conçu le schéma de la base PostgreSQL (6 tables) et l'entrepôt de données en étoile (3 tables de faits, 6 dimensions), exploité par requêtes SQL.</li>
+              </ul>
+              <h3>Défi technique</h3>
+              <p>Avec seulement 20 contrats par jeu d'évaluation, un écart de F1 de quelques points ne veut rien dire. J'ai donc ajouté des intervalles de confiance par bootstrap (1 000 tirages) et figé le seuil de décision sur le jeu de validation, pour ne jamais choisir une méthode en regardant le test.</p>
+            </div>
+            <div class="p-col">
+              <h3>Choix techniques</h3>
+              <p>Une base PostgreSQL pour les données opérationnelles et un entrepôt en étoile séparé pour l'analyse : les métriques (précision, rappel, désaccords entre méthodes) se calculent par simple requête SQL, sans recalcul dans le code. Le LLM ne décide jamais seul : il répond dans un format contraint, vérifié par le code.</p>
+              <h3>Résultats</h3>
+              <p>La méthode retenue, RAG + few-shot, n'est pas celle au meilleur F1 : elle a été choisie parce que chaque verdict cite des articles de loi vérifiés par le code. Sur le jeu de test, elle obtient une précision de 1,00 (aucun faux positif) et une ROC-AUC de 0,91.</p>
+              <h3>Outils</h3>
+              <ul class="chips"><li>Python</li><li>PostgreSQL</li><li>SQL</li><li>LLM</li><li>RAG</li><li>Chroma</li><li>embeddings e5</li><li>scikit-learn</li></ul>
+              <p class="links">
+                <a href="https://github.com/z1004-2002/Etics_P04" target="_blank" rel="noopener">Code sur GitHub</a>
+                <a href="assets/docs/Rapport_ETICS.pdf" target="_blank" rel="noopener">Lire le rapport (PDF)</a>
+              </p>
+            </div>
+            <div class="gallery">
+              <figure><a href="assets/img/projets/etics_documents.jpg" target="_blank" rel="noopener"><img src="assets/img/projets/etics_documents.jpg" alt="Liste des contrats analysés avec leur niveau de toxicité et le verdict par méthode" loading="lazy"></a><figcaption>Liste des contrats et verdicts par méthode</figcaption></figure>
+              <figure><a href="assets/img/projets/etics_metriques.jpg" target="_blank" rel="noopener"><img src="assets/img/projets/etics_metriques.jpg" alt="Tableau des métriques par méthode avec intervalles de confiance" loading="lazy"></a><figcaption>Métriques par méthode, avec intervalles de confiance</figcaption></figure>
+              <figure><a href="assets/img/projets/etics_assistant.jpg" target="_blank" rel="noopener"><img src="assets/img/projets/etics_assistant.jpg" alt="Assistant conversationnel ouvert sur un contrat" loading="lazy"></a><figcaption>Assistant ancré sur le contrat ouvert</figcaption></figure>
+            </div>
+          </div>
+        </details>
+
+        <!-- Ingestion vs RAG -->
+        <details class="project c-teal">
+          <summary>
+            <span class="p-title">Structurer une fois ou interroger un LLM à chaque fois ?</span>
+            <span class="p-meta"><span class="tag">Recherche</span> Travail co-écrit, soumis, 2026</span>
+            <span class="p-key"><strong>0,022 kJ</strong> pour 400 requêtes SQL, contre 106,96 kJ en RAG</span>
+          </summary>
+          <div class="p-body">
+            <div class="p-col">
+              <h3>Contexte</h3>
+              <p>Le RAG appelle un LLM à chaque question : son coût en tokens et en énergie grandit avec le nombre de requêtes. Ce travail étudie l'approche inverse : faire travailler le LLM une seule fois pour structurer les documents, puis répondre aux questions en SQL.</p>
+              <h3>Ce que j'ai fait</h3>
+              <ul>
+                <li>Conçu un pipeline d'ingestion en 10 passes qui transforme un document en assertions vérifiées : extraction, vérification du verbatim, inférence NLI locale (mDeBERTa), contrôles de cohérence, score de confiance.</li>
+                <li>Mesuré l'énergie CPU et GPU de chaque phase avec Intel RAPL et NVML.</li>
+                <li>Rédigé le rapport sur la branche « ingestion + SQL ».</li>
+              </ul>
+              <h3>Défi technique</h3>
+              <p>Un LLM peut inventer une information en l'extrayant. Chaque assertion doit donc citer un court extrait copié mot pour mot du document : une passe déterministe vérifie qu'il existe vraiment, puis un modèle NLI local vérifie que le texte source implique bien l'assertion.</p>
+            </div>
+            <div class="p-col">
+              <h3>Choix techniques</h3>
+              <p>SQLite en local : une fois les documents structurés, une question devient une requête SQL, sans réseau, sans token et avec une réponse toujours identique. Chaque passe s'active séparément, ce qui permet de mesurer l'énergie de chaque étape.</p>
+              <h3>Résultats</h3>
+              <p>Sur 400 requêtes : 0,022 kJ et 0 token en SQL, contre 106,96 kJ et 758 957 tokens en RAG. L'ingestion coûte 87,84 kJ une seule fois : elle devient rentable quand les mêmes documents sont interrogés souvent.</p>
+              <h3>Outils</h3>
+              <ul class="chips"><li>LLM</li><li>SQLite</li><li>NLI mDeBERTa (ONNX)</li><li>Intel RAPL</li><li>NVML</li></ul>
+              <p class="links">
+                <a href="https://github.com/z1004-2002/LLM_Rag_VS_OneShot" target="_blank" rel="noopener">Code sur GitHub</a>
+                <a href="assets/docs/Rapport_Ingestion_vs_RAG.pdf" target="_blank" rel="noopener">Lire le rapport (PDF)</a>
+                <a href="assets/docs/Synthese_energie.pdf" target="_blank" rel="noopener">Synthèse énergétique (PDF)</a>
+              </p>
+            </div>
+            <figure class="bars" aria-label="Énergie consommée en kilojoules">
+              <figcaption>Énergie consommée (kJ), mesures du 30 juin 2026</figcaption>
+              <div class="bar"><span class="bar-label">400 requêtes en RAG</span><span class="bar-track"><span class="bar-fill" style="--v:100%"></span></span><span class="bar-val">106,96</span></div>
+              <div class="bar"><span class="bar-label">Ingestion, une seule fois</span><span class="bar-track"><span class="bar-fill alt" style="--v:82%"></span></span><span class="bar-val">87,84</span></div>
+              <div class="bar"><span class="bar-label">400 requêtes en SQL</span><span class="bar-track"><span class="bar-fill alt2" style="--v:.4%"></span></span><span class="bar-val">0,022</span></div>
+            </figure>
+          </div>
+        </details>
+
+        <!-- Gouvernance -->
+        <details class="project c-amber">
+          <summary>
+            <span class="p-title">Un cadre de gouvernance des données pour un opérateur de mobilité</span>
+            <span class="p-meta"><span class="tag">Gouvernance</span> Projet de Master, 2026</span>
+            <span class="p-key">Diagnostic qualité et feuille de route à 12 mois</span>
+          </summary>
+          <div class="p-body">
+            <div class="p-col">
+              <h3>Contexte</h3>
+              <p>Un opérateur de mobilité présent dans plusieurs villes avait des données peu fiables : doublons, positions GPS aberrantes, indicateurs calculés différemment selon les villes.</p>
+              <h3>Ce que j'ai fait</h3>
+              <ul>
+                <li>Diagnostiqué la qualité des données et analysé les causes avec la méthode des 5 pourquoi.</li>
+                <li>Proposé un cadre de gouvernance : rôles, politique qualité, glossaire, lineage et seuils de contrôle.</li>
+                <li>Vérifié la conformité RGPD et AI Act, avec une analyse d'impact (AIPD).</li>
+              </ul>
+              <h3>Défi</h3>
+              <p>Un même indicateur ne se calculait pas de la même façon d'une ville à l'autre. La réponse n'était pas technique d'abord : un glossaire commun, un responsable par donnée et un lineage pour savoir d'où vient chaque chiffre.</p>
+            </div>
+            <div class="p-col">
+              <h3>Résultats</h3>
+              <p>Un cadre complet et une feuille de route à 12 mois pour rendre les indicateurs comparables d'une ville à l'autre.</p>
+              <h3>Outils</h3>
+              <ul class="chips"><li>CRISP-DM</li><li>DAMA-DMBOK</li><li>RGPD</li><li>AI Act</li></ul>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- ============================ EXPÉRIENCE ============================ -->
+    <section id="experience" class="section wrap">
+      <h2 class="px-title">Expérience</h2>
+      <ol class="timeline">
+
+        <li class="job c-violet">
+          <div class="job-head">
+            <h3>Data Scientist / IA, stage de 9 mois</h3>
+            <p class="job-meta"><span>Irelis Cameroun, à distance</span><time>nov. 2025 – juil. 2026</time></p>
+          </div>
+          <details>
+            <summary>Ce que j'ai fait</summary>
+            <ul>
+              <li>Conçu et mis en production un système de matching entre candidats et offres, fondé sur la similarité de Jaccard, intégré au job board <a href="https://irelis.net/" target="_blank" rel="noopener">irelis.net</a>.</li>
+              <li>Intégré un LLM pour affiner la correspondance entre candidats et offres, avec une dizaine de requêtes par jour en production.</li>
+              <li>Préparé et analysé les données, puis automatisé l'export Excel des résultats pour produire des rapports d'aide à la décision.</li>
+              <li>Travaillé en équipe selon la méthode Agile Scrum.</li>
+            </ul>
+          </details>
+        </li>
+
+        <li class="job c-teal">
+          <div class="job-head">
+            <h3>Stage de recherche, équipe STACK</h3>
+            <p class="job-meta"><span>IMT Atlantique, LS2N, Nantes</span><time>mars 2025 – août 2025</time></p>
+          </div>
+          <details>
+            <summary>Ce que j'ai fait</summary>
+            <p>Les capteurs IoT ont très peu de mémoire, pas d'unité de calcul flottant, et envoyer toutes les mesures sature le réseau.</p>
+            <ul>
+              <li>Conçu LoLiReg : chaque capteur prédit sa prochaine mesure par régression linéaire locale en arithmétique entière, et n'envoie que les écarts significatifs.</li>
+              <li>Ajouté une agrégation hiérarchique des messages et une reconstruction des séries côté serveur.</li>
+              <li>Implémenté en C sous Contiki-NG (UDP, CoAP, RPL, CBOR) et simulé sous Cooja sur des données réelles de fréquence cardiaque de vaches laitières.</li>
+              <li><strong>Résultats :</strong> jusqu'à 40 % de transmissions en moins sur les séries stables, et 64 % de volume en moins grâce à l'agrégation.</li>
+            </ul>
+            <p><strong>Défi technique :</strong> la carte Zolertia Z1 (16 bits, 8 Ko de RAM) n'a pas d'unité de calcul flottant. J'ai réécrit la régression en fractions entières et centré les indices de temps pour éviter les dépassements de capacité.</p>
+            <div class="gallery one">
+              <figure><a href="assets/img/projets/loliReg_reconstruction.jpg" target="_blank" rel="noopener"><img src="assets/img/projets/loliReg_reconstruction.jpg" alt="Comparaison entre la série réelle et la série reconstruite par le serveur" loading="lazy"></a><figcaption>Série réelle et série reconstruite par le serveur</figcaption></figure>
+            </div>
+            <p class="links"><a href="assets/docs/Memoire_LoLiReg.pdf" target="_blank" rel="noopener">Lire le mémoire (PDF)</a></p>
+          </details>
+        </li>
+
+        <li class="job c-amber">
+          <div class="job-head">
+            <h3>Développement logiciel, stage</h3>
+            <p class="job-meta"><span>Mairie de Saïoua, Côte d'Ivoire</span><time>juin 2024 – sept. 2024</time></p>
+          </div>
+          <details>
+            <summary>Ce que j'ai fait</summary>
+            <ul>
+              <li>Développé une API de collecte de taxes, avec la planification des tournées des collecteurs.</li>
+            </ul>
+          </details>
+        </li>
+
+        <li class="job c-rose">
+          <div class="job-head">
+            <h3>Tuteur en informatique</h3>
+            <p class="job-meta"><span>Groupe de soutien LE CAUCHY, Yaoundé</span><time>mai 2023 – juil. 2023</time></p>
+          </div>
+          <details>
+            <summary>Ce que j'ai fait</summary>
+            <ul>
+              <li>Accompagné des étudiants de L2 et L3 en informatique pour le concours d'entrée à l'ENSPY.</li>
+            </ul>
+          </details>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- ============================ FORMATION ============================ -->
+    <section id="formation" class="section wrap">
+      <h2 class="px-title">Formation</h2>
+      <div class="degrees">
+        <article class="degree">
+          <h3>Master 2 Informatique, Exploration Informatique des Données et Décisionnel (EID²)</h3>
+          <p class="job-meta"><span>Université Sorbonne Paris Nord, Institut Galilée, programme EUR</span><time>2026 – 2027</time></p>
+          <p>Data Science et Deep Learning, bases de données et data warehouse, éthique de l'IA, gouvernance des données, Business Intelligence.</p>
+        </article>
+        <article class="degree">
+          <h3>Diplôme d'ingénieur de conception, génie informatique</h3>
+          <p class="job-meta"><span>École Nationale Supérieure Polytechnique de Yaoundé (ENSPY)</span><time>2022 – 2025</time></p>
+          <p>Machine learning, intelligence artificielle, bases de données avancées, génie logiciel.</p>
+        </article>
+        <article class="degree">
+          <h3>ING 2 STIC Informatique, programme d'échange Resing</h3>
+          <p class="job-meta"><span>Institut National Polytechnique Félix Houphouët-Boigny (INP-HB), Yamoussoukro, Côte d'Ivoire</span><time>2023 – 2024</time></p>
+          <p>Une année d'échange intra-africain au sein de l'école d'ingénieurs. Méthodes statistiques, analyse de données, organisation et gestion d'entreprise.</p>
+        </article>
+        <article class="degree">
+          <h3>Licence en mathématiques</h3>
+          <p class="job-meta"><span>Université de Yaoundé 1</span><time>2018 – 2022</time></p>
+          <p>Probabilités et statistiques, algèbre linéaire, analyse numérique.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ COMPÉTENCES ============================ -->
+    <section id="competences" class="section wrap">
+      <h2 class="px-title">Compétences</h2>
+      <dl class="skills">
+        <div class="c-violet"><dt>IA et data science</dt><dd><ul class="chips"><li>scikit-learn</li><li>PyTorch</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>LLM</li><li>RAG</li><li>Ollama</li><li>explicabilité (SHAP, LIME)</li></ul></dd></div>
+        <div class="c-teal"><dt>Données</dt><dd><ul class="chips"><li>SQL</li><li>PL/SQL</li><li>PostgreSQL</li><li>Oracle</li><li>SQLite</li><li>MongoDB</li><li>Neo4j</li><li>Snowflake</li><li>modélisation relationnelle et en étoile</li></ul></dd></div>
+        <div class="c-blue"><dt>Intégration</dt><dd><ul class="chips"><li>Talend</li><li>Informatica</li><li>API REST et SOAP</li><li>CSV</li><li>XML</li><li>CBOR</li></ul></dd></div>
+        <div class="c-amber"><dt>BI et gouvernance</dt><dd><ul class="chips"><li>Power BI</li><li>Tableau</li><li>SAS Visual Analytics</li><li>Excel</li><li>DAMA-DMBOK</li><li>Collibra</li><li>RGPD</li></ul></dd></div>
+        <div class="c-rose"><dt>Langages et outils</dt><dd><ul class="chips"><li>Python</li><li>R</li><li>C</li><li>Java</li><li>Git</li><li>Docker</li><li>Contiki-NG</li><li>Cooja</li><li>méthode Agile Scrum</li></ul></dd></div>
+        <div class="c-violet"><dt>Langues</dt><dd><ul class="chips"><li>Français (langue maternelle)</li><li>anglais (usage professionnel)</li></ul></dd></div>
+      </dl>
+    </section>
+
+    <!-- ============================ DOCUMENTS ============================ -->
+    <section id="documents" class="section wrap">
+      <h2 class="px-title">Documents</h2>
+      <p class="section-intro">Chaque document s'ouvre dans un nouvel onglet.</p>
+      <div class="docs">
+        <div class="doc-group">
+          <h3>CV</h3>
+          <ul>
+            <li><a href="assets/cv/CV_ZOGNING_ABEL_DataScientist.pdf" target="_blank" rel="noopener">CV Data Scientist</a></li>
+            <li><a href="assets/cv/CV_ZOGNING_ABEL_DataAnalyst.pdf" target="_blank" rel="noopener">CV Data Analyst</a></li>
+            <li><a href="assets/cv/CV_ZOGNING_ABEL_DataEngineer.pdf" target="_blank" rel="noopener">CV Data Engineer</a></li>
+          </ul>
+        </div>
+        <div class="doc-group">
+          <h3>Rapports</h3>
+          <ul>
+            <li><a href="assets/docs/Memoire_LoLiReg.pdf" target="_blank" rel="noopener">Mémoire d'ingénieur : LoLiReg, collecte de données pour appareils contraints</a></li>
+            <li><a href="assets/docs/Rapport_ETICS.pdf" target="_blank" rel="noopener">Rapport ETICS : détection de la toxicité dans les contrats de travail</a></li>
+            <li><a href="assets/docs/Rapport_Ingestion_vs_RAG.pdf" target="_blank" rel="noopener">Rapport : ingestion structurante avec SQL contre RAG</a></li>
+            <li><a href="assets/docs/Synthese_energie.pdf" target="_blank" rel="noopener">Synthèse des mesures énergétiques</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================ CONTACT ============================ -->
+  <footer id="contact" class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <h2 class="px-title">Contact</h2>
+        <p>Une offre de stage ou une question sur un projet ? Écrivez-moi.</p>
+      </div>
+      <ul class="contact-list">
+        <li class="mail-line"><a href="mailto:abeltedongmouo@gmail.com">abeltedongmouo@gmail.com</a> <button type="button" class="copy-mail" data-mail="abeltedongmouo@gmail.com">Copier l'adresse</button><span class="copy-status" role="status" aria-live="polite"></span></li>
+        <li class="mail-line"><a href="mailto:francabel.zogningtedongmouo@edu.univ-paris13.fr">francabel.zogningtedongmouo@edu.univ-paris13.fr</a> <button type="button" class="copy-mail" data-mail="francabel.zogningtedongmouo@edu.univ-paris13.fr">Copier l'adresse</button><span class="copy-status" role="status" aria-live="polite"></span></li>
+        <li><a href="tel:+33784027290">+33 7 84 02 72 90</a></li>
+        <li><a href="https://www.linkedin.com/in/abel-zogning" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/z1004-2002" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="wrap copyright">Villetaneuse, Île-de-France, 2026</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

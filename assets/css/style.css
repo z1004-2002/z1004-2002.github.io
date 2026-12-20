@@ -1,0 +1,604 @@
+/* =====================================================================
+   Portfolio · Franc Abel Zogning Tedongmouo
+   Thème clair par défaut, thème sombre au choix (bouton dans le menu)
+   ===================================================================== */
+
+/* ---------- Couleurs ---------- */
+:root {
+  --bg:      #F6F8F9;   /* fond : blanc froid, pas crème */
+  --surface: #FFFFFF;
+  --ink:     #172033;   /* texte principal : bleu nuit */
+  --muted:   #586273;   /* texte secondaire */
+  --rule:    #D7DDE4;   /* filets et bordures */
+  --accent:  #6B47A8;   /* violet de mes CV */
+  --signal:  #13806F;   /* sarcelle : points « envoyés » du signal */
+  --focus:   #2F6FEB;
+
+  /* Couleurs d'accent : une par projet / poste / famille de compétences */
+  --violet:  #6B47A8;
+  --teal:    #13806F;
+  --amber:   #B8670B;
+  --rose:    #B3416A;
+  --blue:    #2E6DB4;
+  --hero-bg: #EEEAF7;   /* bandeau d'accueil : lavande pâle */
+  --hero-dot:#D9D0EE;
+
+  --serif: "IBM Plex Serif", Georgia, serif;
+  --sans:  "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0:  1rem;
+  --step-1:  1.25rem;
+  --step-2:  1.563rem;
+  --step-3:  2.441rem;
+  --step-4:  3.25rem;
+
+  --wrap: 68rem;
+  --radius: 6px;
+}
+
+[data-theme="dark"] {
+  --bg:      #0F1420;
+  --surface: #161D2B;
+  --ink:     #E7EAF0;
+  --muted:   #9CA6B5;
+  --rule:    #2B3446;
+  --accent:  #B9A0E8;
+  --signal:  #4FC3AE;
+  --focus:   #7FA8FF;
+  --violet:  #B9A0E8;
+  --teal:    #4FC3AE;
+  --amber:   #F0B35A;
+  --rose:    #F08AAE;
+  --blue:    #7FB0F0;
+  --hero-bg: #191F33;
+  --hero-dot:#262E47;
+}
+
+/* Une classe = une couleur, réutilisée partout */
+.c-violet { --c: var(--violet); }
+.c-teal   { --c: var(--teal); }
+.c-amber  { --c: var(--amber); }
+.c-rose   { --c: var(--rose); }
+.c-blue   { --c: var(--blue); }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  transition: background-color .25s ease, color .25s ease;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; }
+h2 { font-size: var(--step-3); letter-spacing: -0.01em; }
+h3 { font-size: var(--step-1); }
+p  { margin: 0 0 1rem; }
+ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+li { margin-bottom: .4rem; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+
+.skip {
+  position: absolute; left: -999px; top: .5rem;
+  background: var(--surface); color: var(--ink); padding: .5rem 1rem; z-index: 100;
+}
+.skip:focus { left: .5rem; }
+
+/* ---------- En-tête ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+.brand { font-family: var(--serif); font-weight: 600; font-size: var(--step-1); color: var(--ink); text-decoration: none; }
+.nav { display: flex; align-items: center; gap: 1.4rem; }
+.nav a { color: var(--ink); text-decoration: none; font-size: var(--step--1); }
+.nav a:hover { color: var(--accent); }
+.nav-toggle { display: none; }
+
+.theme-toggle, .nav-toggle {
+  font: inherit; font-size: var(--step--1);
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 999px;
+  padding: .35rem .9rem; cursor: pointer;
+}
+.theme-toggle:hover, .nav-toggle:hover { border-color: var(--accent); }
+
+/* ---------- Accueil ---------- */
+.hero-band {
+  background-color: var(--hero-bg);
+  background-image: radial-gradient(var(--hero-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2.5rem;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 3rem;
+  align-items: end;
+  padding-top: 4.5rem;
+}
+.hero h1 { font-size: var(--step-4); letter-spacing: -0.02em; max-width: 14ch; margin-bottom: 1.5rem; color: var(--violet); }
+[data-theme="dark"] .hero h1 { color: var(--ink); }
+.lead { font-size: var(--step-1); line-height: 1.5; max-width: 36rem; }
+.status { color: var(--muted); max-width: 36rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.btn {
+  font: inherit; font-weight: 500;
+  display: inline-block; padding: .7rem 1.2rem;
+  border-radius: var(--radius); text-decoration: none; cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: var(--bg); border: 1px solid var(--accent); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.cv-menu { position: relative; }
+.cv-list {
+  position: absolute; top: calc(100% + .4rem); left: 0; z-index: 20;
+  list-style: none; margin: 0; padding: .4rem;
+  min-width: 14rem;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
+}
+.cv-list li { margin: 0; }
+.cv-list a { display: block; padding: .5rem .7rem; color: var(--ink); text-decoration: none; border-radius: 4px; }
+.cv-list a:hover, .cv-list a:focus-visible { background: var(--bg); color: var(--accent); }
+
+.portrait {
+  position: relative; margin: 0;
+  aspect-ratio: 32 / 38;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  box-shadow: 10px 10px 0 var(--teal);
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+.portrait-fallback {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--serif); font-size: var(--step-4); color: var(--accent);
+}
+.portrait.no-photo img { display: none; }
+
+/* Le signal : l'élément marquant de la page */
+.signal { grid-column: 1 / -1; margin: 1rem 0 0; }
+.signal canvas { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
+.signal figcaption { color: var(--muted); font-size: var(--step--1); max-width: 46rem; margin-top: .6rem; }
+.dot-key { color: var(--signal); font-weight: 600; }
+
+/* ---------- Sections ---------- */
+.section { padding-top: 5rem; }
+.section > h2 { margin-bottom: .75rem; }
+.section-intro { color: var(--muted); margin-bottom: 2rem; }
+
+/* ---------- À propos ---------- */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.about-text p { max-width: 40rem; font-size: 1.06rem; }
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+.facts li {
+  margin: 0; padding: .8rem 1rem; background: var(--surface);
+  border: 1px solid var(--rule); border-left: 4px solid var(--c); border-radius: var(--radius);
+}
+.facts span { display: block; font-size: var(--step--1); color: var(--c); font-weight: 600; }
+.f-violet { --c: var(--violet); } .f-teal { --c: var(--teal); }
+.f-amber  { --c: var(--amber); }  .f-rose { --c: var(--rose); }
+
+/* ---------- Étiquettes d'outils ---------- */
+.chips { list-style: none; padding: 0; margin: .2rem 0 1rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips li {
+  margin: 0; padding: .2rem .65rem; font-size: var(--step--1);
+  border-radius: 999px;
+  color: var(--c, var(--accent));
+  background: color-mix(in srgb, var(--c, var(--accent)) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c, var(--accent)) 30%, transparent);
+}
+
+/* ---------- Projets ---------- */
+.projects { border-top: 1px solid var(--rule); }
+.project { border-bottom: 1px solid var(--rule); }
+.project summary {
+  list-style: none; cursor: pointer;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 2rem;
+  padding: 1.5rem 2.5rem 1.5rem 0; position: relative;
+}
+.project summary::-webkit-details-marker { display: none; }
+.project summary::after {
+  content: "+"; position: absolute; right: .2rem; top: 1.35rem;
+  font-size: 1.6rem; line-height: 1; color: var(--c, var(--accent));
+  transition: transform .2s ease;
+}
+.project[open] summary::after { transform: rotate(45deg); }
+.p-title { transition: color .15s ease; font-family: var(--serif); font-weight: 600; font-size: var(--step-2); line-height: 1.25; grid-column: 1; }
+.p-meta  { color: var(--muted); font-size: var(--step--1); grid-column: 1; }
+.p-key   { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right;
+           color: var(--muted); font-size: var(--step--1); max-width: 16rem; }
+.p-key strong { display: block; color: var(--c, var(--signal)); font-size: var(--step-1); font-weight: 600; }
+.project summary:hover .p-title { color: var(--c); }
+
+.p-body {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem;
+  padding: 0 0 2rem;
+  border-left: 3px solid var(--c, var(--accent)); padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.p-body h3 { font-size: var(--step-0); font-family: var(--sans); font-weight: 600; color: var(--c, var(--accent)); margin: 0 0 .4rem; }
+.p-body p, .p-body ul { max-width: 38rem; }
+.p-col > h3:not(:first-child) { margin-top: 1.4rem; }
+.tools { color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+
+/* ---------- Expérience : une vraie chronologie ---------- */
+.timeline { list-style: none; margin: 0; padding: 0 0 0 1.75rem; border-left: 2px solid var(--rule); }
+.job { position: relative; padding-bottom: 2.25rem; margin: 0; }
+.job::before {
+  content: ""; position: absolute; left: calc(-1.75rem - 7px); top: .45rem;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--c, var(--accent)); border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--c, var(--accent));
+}
+.job h3 { margin-bottom: .2rem; }
+.job-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; color: var(--muted); font-size: var(--step--1); max-width: 46rem; }
+.job details { max-width: 46rem; }
+.job summary { cursor: pointer; color: var(--c, var(--accent)); font-weight: 500; width: fit-content; margin-bottom: .6rem; }
+
+/* ---------- Formation ---------- */
+.degrees { display: grid; gap: 2rem; }
+.degree { max-width: 46rem; }
+.degree h3 { margin-bottom: .2rem; }
+
+/* ---------- Compétences ---------- */
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; margin: 0; }
+.skills div { border-top: 3px solid var(--c, var(--rule)); padding-top: .8rem; }
+.skills dt { font-weight: 600; margin-bottom: .4rem; color: var(--c, var(--ink)); }
+.skills dd { margin: 0; color: var(--muted); }
+
+/* ---------- Documents ---------- */
+.docs { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem 3rem; }
+.doc-group h3 { margin-bottom: .6rem; }
+.doc-group ul { list-style: none; padding: 0; }
+.doc-group li { border-bottom: 1px solid var(--rule); margin: 0; }
+.doc-group a { display: block; padding: .65rem 0; text-decoration: none; }
+.doc-group a:hover { text-decoration: underline; }
+
+/* ---------- Contact ---------- */
+.site-footer { margin-top: 6rem; padding: 3.5rem 0 2rem; background: var(--hero-bg); border-top: 4px solid var(--violet); }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+.footer-inner p { color: var(--muted); }
+.contact-list { list-style: none; padding: 0; margin: 0; }
+.contact-list a { font-size: var(--step-1); }
+.copyright { color: var(--muted); font-size: var(--step--1); margin-top: 2rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .nav-toggle { display: inline-block; }
+  .nav {
+    display: none; position: absolute; top: 4rem; left: 0; right: 0;
+    flex-direction: column; align-items: flex-start; gap: .9rem;
+    padding: 1.25rem 1.5rem; background: var(--bg); border-bottom: 1px solid var(--rule);
+  }
+  .nav.open { display: flex; }
+  .nav a { font-size: var(--step-0); }
+
+  .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 2.5rem; }
+  .hero h1 { font-size: var(--step-3); }
+  .portrait { max-width: 13rem; grid-row: 1; }
+  .project summary { grid-template-columns: 1fr; }
+  .p-key { grid-column: 1; grid-row: auto; text-align: left; }
+  .p-body { grid-template-columns: 1fr; gap: 1rem; }
+  .skills, .docs, .about-grid { grid-template-columns: 1fr; }
+  .portrait { box-shadow: 6px 6px 0 var(--teal); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- Pastille de catégorie d'un projet ---------- */
+.tag {
+  display: inline-block; margin-right: .5rem; padding: .05rem .55rem;
+  border-radius: 999px; font-size: .78rem; font-weight: 600;
+  color: var(--bg); background: var(--c, var(--accent));
+}
+
+/* ---------- Intitulé dans l'accueil ---------- */
+.role { font-size: var(--step-1); font-weight: 600; color: var(--teal); margin: -0.75rem 0 1.25rem; max-width: 36rem; }
+
+/* ---------- Aperçus visuels des projets ---------- */
+.gallery { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: .5rem; }
+.gallery.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1rem 0; }
+.gallery figure { margin: 0; }
+.gallery img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left;
+  border: 1px solid var(--rule); border-radius: var(--radius); background: #fff;
+}
+.gallery a:hover img { border-color: var(--c, var(--accent)); }
+.gallery figcaption { font-size: var(--step--1); color: var(--muted); margin-top: .35rem; }
+
+/* ---------- Barres d'énergie (projet ingestion vs RAG) ---------- */
+.bars { grid-column: 1 / -1; margin: .5rem 0 0; display: grid; gap: .5rem; max-width: 46rem; }
+.bars figcaption { font-size: var(--step--1); color: var(--muted); margin-bottom: .2rem; }
+.bar { display: grid; grid-template-columns: 12rem 1fr 4.5rem; align-items: center; gap: .75rem; font-size: var(--step--1); }
+.bar-track { height: .8rem; background: color-mix(in srgb, var(--c) 10%, transparent); border-radius: 999px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; width: var(--v); min-width: 3px; background: var(--muted); border-radius: 999px; }
+.bar-fill.alt  { background: var(--amber); }
+.bar-fill.alt2 { background: var(--teal); }
+.bar-val { text-align: right; font-weight: 600; }
+
+/* ---------- Copier l'adresse e-mail ---------- */
+.copy-mail {
+  font: inherit; font-size: var(--step--1); margin-left: .5rem; cursor: pointer;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 999px; padding: .2rem .7rem;
+}
+.copy-mail:hover { border-color: var(--accent); color: var(--accent); }
+.copy-status { margin-left: .5rem; font-size: var(--step--1); color: var(--teal); }
+
+@media (max-width: 860px) {
+  .gallery, .gallery.two { grid-template-columns: 1fr; }
+  .bar { grid-template-columns: 1fr 4rem; }
+  .bar-label { grid-column: 1 / -1; }
+}
+.gallery.one { grid-template-columns: minmax(0, 28rem); margin: 1rem 0; }
+.gallery.one img { aspect-ratio: auto; object-fit: contain; }
+.contact-list li { overflow-wrap: anywhere; }
+.mail-line a { font-size: var(--step-0); }
+
+/* =====================================================================
+   VERSION EID² : pixels carrés, typographie géométrique, cyan et rose
+   (inspirée du logo du Master, sur la base violette du site)
+   ===================================================================== */
+:root {
+  --cyan:  #0E86B8;   /* cyan du logo, assombri pour rester lisible sur fond clair */
+  --pink:  #D6306F;   /* rose du logo, idem */
+  --cyan-bright: #1FADE0;
+  --pink-bright: #EC3A81;
+  --teal:  var(--cyan);
+  --rose:  var(--pink);
+  --signal: var(--pink-bright);
+  --display: "Exo 2", "IBM Plex Sans", system-ui, sans-serif;
+  --logo: "Michroma", "Exo 2", sans-serif;
+  --hero-bg: #F1EEF9;
+  --hero-dot: #DED6F0;
+}
+[data-theme="dark"] {
+  --cyan: #4CC6F0;
+  --pink: #F2689E;
+  --teal: var(--cyan);
+  --rose: var(--pink);
+  --signal: var(--pink);
+  --hero-bg: #171B30;
+  --hero-dot: #252B47;
+}
+
+h1, h2, h3, .p-title { font-family: var(--display); font-weight: 700; letter-spacing: 0; }
+h2 { font-weight: 800; }
+
+/* ---------- Logo du site ---------- */
+.brand { font-family: var(--logo); font-size: 1rem; letter-spacing: .02em; display: inline-flex; align-items: flex-end; gap: .55rem; }
+.brand b { color: var(--pink); font-weight: 400; }
+.brand-px { position: relative; width: 22px; height: 22px; display: inline-block; }
+.brand-px i { position: absolute; display: block; }
+.brand-px i:nth-child(1) { width: 10px; height: 10px; left: 0;    bottom: 0;   background: var(--pink-bright); }
+.brand-px i:nth-child(2) { width: 8px;  height: 8px;  left: 12px; bottom: 4px; background: var(--cyan-bright); }
+.brand-px i:nth-child(3) { width: 6px;  height: 6px;  left: 15px; bottom: 15px; background: var(--cyan-bright); }
+.brand:hover .brand-px i { animation: hop .5s ease; }
+.brand:hover .brand-px i:nth-child(2) { animation-delay: .06s; }
+.brand:hover .brand-px i:nth-child(3) { animation-delay: .12s; }
+@keyframes hop { 40% { transform: translateY(-6px); } }
+
+/* ---------- Accueil ---------- */
+.hero-band { position: relative; overflow: hidden; }
+.hero { position: relative; z-index: 1; }
+.hero h1 { font-weight: 800; color: var(--cyan); font-size: clamp(2.4rem, 5.2vw, 3.6rem); line-height: 1.08; }
+[data-theme="dark"] .hero h1 { color: var(--cyan); }
+.hero h1 .ini { color: var(--pink); }
+.role { color: var(--violet); font-family: var(--display); font-weight: 600; }
+
+/* Champ de pixels qui montent, comme dans le logo EID² */
+.pixel-field { position: absolute; inset: 0; pointer-events: none; z-index: 0; transition: transform .4s ease-out; }
+.pixel-field span {
+  position: absolute; bottom: -40px; display: block; opacity: 0;
+  animation: rise var(--d, 9s) linear var(--delay, 0s) infinite;
+}
+@keyframes rise {
+  0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
+  10%  { opacity: var(--o, .55); }
+  85%  { opacity: var(--o, .55); }
+  100% { transform: translateY(calc(-1 * var(--h, 520px))) rotate(0deg); opacity: 0; }
+}
+
+/* Photo entourée de pixels */
+.portrait { overflow: visible; box-shadow: none; border: none; background: transparent; }
+.portrait img, .portrait-fallback { border-radius: 10px; border: 1px solid var(--rule); background: var(--surface); }
+.portrait-fallback { font-family: var(--logo); color: var(--pink); }
+.portrait::after {
+  content: ""; position: absolute; inset: 14px -14px -14px 14px; z-index: -1;
+  border-radius: 10px; background: var(--cyan-bright); opacity: .9;
+}
+.px { position: absolute; z-index: 2; display: block; }
+.px-a { width: 34px; height: 34px; background: var(--pink-bright); top: -22px; left: -22px; }
+.px-b { width: 20px; height: 20px; background: var(--cyan-bright); top: -42px; left: 26px; }
+.px-c { width: 14px; height: 14px; background: var(--pink-bright); top: -60px; left: 0; }
+.portrait:hover .px-a { transform: translate(-4px,-4px); }
+.portrait:hover .px-b { transform: translate(3px,-6px); }
+.portrait:hover .px-c { transform: translate(-2px,-9px); }
+.px { transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+
+/* ---------- Titres de section : une petite pile de pixels ---------- */
+.px-title { display: flex; align-items: flex-end; gap: .7rem; }
+.px-title::before {
+  content: ""; width: 22px; height: 22px; flex: none; margin-bottom: .35em;
+  background:
+    linear-gradient(var(--pink-bright), var(--pink-bright)) 0 100% / 12px 12px no-repeat,
+    linear-gradient(var(--cyan-bright), var(--cyan-bright)) 14px 6px / 8px 8px no-repeat,
+    linear-gradient(var(--cyan-bright), var(--cyan-bright)) 8px 0 / 5px 5px no-repeat;
+  transform-origin: bottom left;
+}
+.js .px-title::before { transform: scale(0); transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+.js .px-title.in::before { transform: scale(1); }
+
+/* ---------- Projets ---------- */
+.project summary::after { content: ""; width: 14px; height: 14px; top: 1.6rem; right: .4rem;
+  background: var(--c, var(--accent)); transition: transform .25s ease, border-radius .25s ease; }
+.project[open] summary::after { transform: rotate(45deg) scale(.8); border-radius: 2px; }
+.project summary:hover::after { transform: translateY(-4px); }
+.project[open] summary:hover::after { transform: rotate(45deg) scale(.8) translateY(-3px); }
+.tag { border-radius: 4px; }
+.chips li { border-radius: 4px; }
+
+/* Les couleurs du logo dans les projets et la frise */
+.c-teal { --c: var(--cyan); }
+.c-rose { --c: var(--pink); }
+
+/* Barres d'énergie */
+.bar-fill { background: var(--violet); border-radius: 3px; }
+.bar-fill.alt  { background: var(--pink-bright); }
+.bar-fill.alt2 { background: var(--cyan-bright); }
+.bar-track { border-radius: 3px; }
+.js .bars .bar-fill { width: 0; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+.js .bars.in .bar-fill { width: var(--v); }
+
+/* Frise : des points carrés */
+.job::before { border-radius: 3px; }
+
+/* Boutons */
+.btn { border-radius: 8px; transition: transform .15s ease, box-shadow .15s ease; }
+.btn-primary { background: var(--violet); border-color: var(--violet); color: #fff; box-shadow: 4px 4px 0 var(--pink-bright); }
+[data-theme="dark"] .btn-primary { color: #10131f; }
+.btn-primary:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--pink-bright); filter: none; }
+.btn-ghost:hover { box-shadow: 4px 4px 0 var(--cyan-bright); transform: translate(-2px,-2px); }
+
+/* Encadrés « À propos » et compétences aux couleurs du logo */
+.f-teal { --c: var(--cyan); } .f-rose { --c: var(--pink); }
+.facts li { border-radius: 8px; }
+
+/* Pied de page */
+.site-footer { border-top: none; position: relative; }
+.site-footer::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: linear-gradient(90deg, var(--cyan-bright) 0 40%, var(--violet) 40% 75%, var(--pink-bright) 75%);
+}
+
+/* Éclat de pixels (copie d'adresse) */
+.burst { position: fixed; width: 8px; height: 8px; pointer-events: none; z-index: 200;
+  animation: burst .7s ease-out forwards; }
+@keyframes burst { to { transform: translate(var(--x), var(--y)) rotate(90deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-field span { animation: none; opacity: .35; transform: translateY(calc(-1 * var(--h) * var(--p, .5))); }
+  .js .px-title::before { transform: scale(1); }
+  .js .bars .bar-fill { width: var(--v); }
+  .burst { display: none; }
+}
+@media (max-width: 860px) {
+  .pixel-field span { opacity: .25 !important; }
+  .brand { font-size: .85rem; }
+}
+
+/* =====================================================================
+   VERSION FINALE : seulement les couleurs du logo EID² (cyan et rose)
+   + un bleu nuit neutre pour le texte et les éléments secondaires
+   ===================================================================== */
+:root {
+  --bg:      #F7FAFC;
+  --surface: #FFFFFF;
+  --ink:     #13203A;
+  --muted:   #5A6678;
+  --rule:    #D9E3EC;
+  --navy:    #2B3F6B;
+  --accent:  var(--cyan);
+  --violet:  var(--cyan);   /* l'ancien violet devient cyan partout */
+  --amber:   var(--navy);
+  --blue:    var(--navy);
+  --hero-bg: #EDF6FB;
+  --hero-dot:#CFE6F2;
+}
+[data-theme="dark"] {
+  --bg:      #0D1422;
+  --surface: #141D2E;
+  --ink:     #E8EEF5;
+  --muted:   #9AA8BA;
+  --rule:    #26324A;
+  --navy:    #A9BCE0;
+  --accent:  var(--cyan);
+  --violet:  var(--cyan);
+  --amber:   var(--navy);
+  --blue:    var(--navy);
+  --hero-bg: #101B2D;
+  --hero-dot:#1E2C45;
+}
+.c-violet { --c: var(--cyan); }
+.c-teal   { --c: var(--pink); }
+.c-amber  { --c: var(--navy); }
+.c-blue   { --c: var(--navy); }
+.c-rose   { --c: var(--pink); }
+.f-violet { --c: var(--cyan); } .f-teal { --c: var(--pink); }
+.f-amber  { --c: var(--navy); } .f-rose { --c: var(--pink); }
+
+/* Accueil plus aéré, nom en cyan avec initiales roses */
+.hero { padding-top: 5.5rem; }
+.hero h1 { color: var(--cyan); }
+.role { color: var(--ink); font-weight: 600; }
+.status { border-left: 3px solid var(--pink-bright); padding-left: .8rem; }
+
+/* Boutons : cyan + ombre rose */
+.btn-primary { background: var(--cyan); border-color: var(--cyan); color: #fff; box-shadow: 4px 4px 0 var(--pink-bright); }
+[data-theme="dark"] .btn-primary { color: #0D1422; }
+.btn-ghost { border-color: var(--ink); }
+.btn-ghost:hover { color: var(--cyan); border-color: var(--cyan); }
+
+/* Menu : lien actif souligné en rose */
+.nav a { position: relative; padding: .2rem 0; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px;
+  background: var(--pink-bright); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+.nav a:hover::after, .nav a.active::after { transform: scaleX(1); }
+.nav a.active { color: var(--cyan); }
+.brand { color: var(--ink); }
+
+/* Sections un peu plus respirées, titres plus marqués */
+.section { padding-top: 6rem; }
+.section > h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); }
+
+/* Projets : fond léger au survol, bordure colorée à l'ouverture */
+.project { transition: background-color .2s ease; }
+.project summary { padding-left: 1rem; padding-right: 3rem; border-radius: 8px; }
+.project summary:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+.project[open] { background: color-mix(in srgb, var(--c) 4%, transparent); }
+.p-body { margin-left: 1rem; margin-right: 1rem; }
+.project summary::after { right: 1rem; }
+.p-key strong { font-family: var(--display); font-size: 1.45rem; }
+
+/* Photo : bloc cyan décalé, pixels roses et cyan */
+.portrait::after { background: var(--cyan-bright); }
+.px-a { background: var(--pink-bright); }
+.px-c { background: var(--pink-bright); }
+
+/* Barres d'énergie */
+.bar-fill { background: var(--navy); }
+
+/* Pied de page : bande cyan et rose */
+.site-footer::before { background: linear-gradient(90deg, var(--cyan-bright) 0 60%, var(--pink-bright) 60%); }
+.contact-list a { color: var(--cyan); }
+
+@media (max-width: 860px) {
+  .project summary { padding-left: .5rem; }
+  .p-body { margin-left: .5rem; margin-right: 0; }
+  .nav a::after { display: none; }
+}
